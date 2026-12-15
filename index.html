@@ -551,6 +551,33 @@ td.up{color:#B42318;font-weight:700}td.dn{color:#2F6B12;font-weight:700}
 .tsub{margin:20px 0 10px;font-size:14px;color:var(--mut)}
 .tro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:8px 0 0;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
 .tro div{padding:10px 14px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}.tro dt{font-size:12.5px;color:var(--mut)}.tro dd{margin:2px 0 0;font-weight:700;font-size:17px}.tro .inf{opacity:.55}
+
+/* ---------- Impresión del layout (v24) ---------- */
+.lyact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lyact button.pri{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#printsheet{display:none}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ @page plano{size:A4 portrait;margin:8mm}
+ .ps-plan{page:plano}
+ .ps-plan .ps-h{margin-bottom:6px}.ps-plan .ps-h img{height:30px}.ps-plan .ps-h b{font-size:13pt}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body.printing{background:#fff!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;border-radius:0!important}
+ body.printing>*:not(#printsheet){display:none!important}
+ body.printing #printsheet{display:block}
+ #printsheet{font:10.5pt/1.45 "Lato",system-ui,sans-serif;color:#1A1E23}
+ .ps-page{break-after:page;page-break-after:always}.ps-page.ps-last{break-after:auto;page-break-after:auto}
+ .ps-h{display:flex;gap:14px;align-items:center;padding-bottom:8px;margin-bottom:12px;background-image:repeating-linear-gradient(90deg,#F1563F 0 9px,transparent 9px 15px);background-size:100% 2px;background-repeat:no-repeat;background-position:bottom}
+ .ps-h img{height:38px}.ps-h div{flex:1;display:flex;flex-direction:column}.ps-h b{font-size:16pt;font-weight:900}.ps-h span{color:#5B626B}.ps-h small{text-align:right;color:#5B626B}
+ .ps-k{display:flex;border:1px solid #DCDFE3;border-radius:6px;margin:0 0 14px}.ps-k div{flex:1;padding:8px 12px;border-left:1px solid #DCDFE3}.ps-k div:first-child{border-left:0}.ps-k span{display:block;font-size:9.5pt;color:#5B626B}.ps-k b{font-size:18pt;font-weight:900}
+ .ps-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+ #printsheet h2{font-size:13pt;font-weight:900;margin:0 0 6px}
+ .ps-t{width:100%;border-collapse:collapse}.ps-t th{text-align:left;font-size:9.5pt;color:#5B626B;border-bottom:1.5px solid #1A1E23;padding:4px 6px}.ps-t td{padding:6px 8px;border-bottom:1px solid #E7E9EC;font-size:10.5pt}
+ .ps-t .n{text-align:right}.ps-t tr.tot td{font-weight:900;border-top:1.5px solid #1A1E23;border-bottom:0}
+ .ps-t tr{break-inside:avoid}
+ .ps-note{color:#5B626B;font-size:8.5pt;margin:6px 0 8px}
+ .ps-plant .tipx{display:none}
+ .ps-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.ps-2c .ps-t td{padding:3px 6px;font-size:8.5pt}
+}
 </style></head>
 <body>
 <div class="shell">
@@ -1041,8 +1068,27 @@ function mixEditor(){const m=S.mix||{},st=progStats(),act=st.act,cons=[...new Se
  ${pfp?`<p class="note sm">¿Ya tiene un plan guardado? <a href="#escenarios">Cárguelo en Planes de producción</a>. Para conservar esta programación, guárdela allí como plan.</p>`:''}</aside></div>`}
 let mixOpen=true;document.addEventListener('toggle',e=>{if(e.target.id==='mixed')mixOpen=e.target.open},true);
 let layStale=false;function layPart(){if(!R)return `<div class="lempty"><b>Todavía no hay layout.</b><span>Programe al menos una referencia en el paso 1 y pulse <b>Generar layout de planta</b>.</span></div>`;if(layStale)return `<div class="lempty"><b>La programación cambió.</b><span>Pulse <b>Generar layout de planta</b> para redibujar la planta con la nueva programación.</span><button class="pri" data-act="laygen">Generar layout de planta</button></div>`;const k=SCN(),sc=R[k],mx=R.mix;
- return `<div class="ph" style="margin:4px 0 8px"><div><h3 style="margin:0">Plano de planta · ${scName(k)}</h3><p class="note" style="margin:2px 0 0">${esc(mx.ref.name)} · ${f0(R.D)} balones al mes · ${f2(R.total/60)} min por balón (ponderado)</p></div>${segSc()}</div>
+ return `<div class="ph" style="margin:4px 0 8px"><div><h3 style="margin:0">Plano de planta · ${scName(k)}</h3><p class="note" style="margin:2px 0 0">${esc(mx.ref.name)} · ${f0(R.D)} balones al mes · ${f2(R.total/60)} min por balón (ponderado)</p></div><div class="lyact">${segSc()}<button class="pri" data-act="layprint"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimir el layout</button></div></div>
  ${plantHTML(k)}${plantLegend2(k)}<details class="panel"><summary>Indicadores y personas por célula</summary>${kpiCards(sc)}${tbl('lk'+k,'',cellHead,cellRows(sc),{n:[2,3,4,5,6,7,8]})}</details>`}
+
+/* ---------- Imprimir el layout ---------- */
+function buildPrintSheet(){if(!R)return false;const k=SCN(),sc=R[k],two=k==='B',m=S.mix||{},st=progStats(),act=ACT().filter(x=>+m[x.code]>0).sort((a,b)=>(+m[b.code]||0)-(+m[a.code]||0)),sf=staffOf(k);
+ const plan=typeof PF!=='undefined'&&PF.on&&pfScenario()?pfScenario().Title:'',logo=(document.querySelector('.brand .bm')||{}).src||'',hoy=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+ const K=pageKeys('layout'),tb=(h,rows,cls)=>`<table class="ps-t ${cls||''}"><thead><tr>${h.map((x,i)=>`<th${i&&typeof x==='string'&&x.startsWith('#')?' class="n"':''}>${String(x).replace(/^#/,'')}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+ const refRows=act.map(x=>{const q=+m[x.code]||0;return`<tr><td><b>${esc(x.code)}</b></td><td>${esc(x.name)}</td><td>${esc(x.cons)}</td><td>${esc(x.fam)}</td><td class="n"><b>${f0(q)}</b></td><td class="n">${pc(q/st.tot,1)}</td></tr>`}).join('')+`<tr class="tot"><td colspan="4">Total</td><td class="n">${f0(st.tot)}</td><td class="n">100%</td></tr>`;
+ const cellRowsP=sc.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.ops)}</td>${two?`<td class="n">${f0(r.G||0)}</td><td class="n">${f0(r.H||0)}</td>`:''}<td class="n"><b>${f0(r.I)}</b></td><td class="n">${pc(r.K)}</td></tr>`).join('')+`<tr class="tot"><td colspan="2">Total de personas</td>${two?`<td class="n">${f0(sc.G)}</td><td class="n">${f0(sc.H)}</td>`:''}<td class="n">${f0(sc.I)}</td><td></td></tr>`;
+ const prow=x=>`<tr><td class="n">${x.n}</td><td>${esc(x.cellName)}</td>${two?`<td>T${x.tn}</td>`:''}<td>${esc(puesto(x))}</td></tr>`,half=Math.ceil(sf.list.length/2),ph2=two?['#N.º','Célula','Turno','Puesto']:['#N.º','Célula','Puesto'];
+ const puestos=sf.list.map(x=>`<tr><td class="n">${x.n}</td><td>${esc(x.cellName)}</td>${two?`<td>Turno ${x.tn}</td>`:''}<td>${esc(puesto(x))}</td></tr>`).join('');
+ const head=(t,pg)=>`<header class="ps-h">${logo?`<img src="${logo}" alt="Grupo Y">`:''}<div><b>${t}</b><span>${plan?esc(plan)+' · ':''}${scName(k)} · ${f0(st.tot)} balones al mes</span></div><small>${hoy}<br>Hoja ${pg} de 2</small></header>`;
+ const PW=1120,tm=document.createElement('div');tm.style.cssText=`position:absolute;left:-99999px;top:0;width:${PW}px;visibility:hidden`;tm.className='gyprintm';tm.innerHTML=plantHTML(k)+plantLegend2(k);(document.querySelector('main')||document.body).appendChild(tm);const ph=tm.scrollHeight||1900,sw=Math.max(PW,tm.scrollWidth,tm.firstElementChild?tm.firstElementChild.scrollWidth+24:0);tm.remove();const pz=Math.min(1,700/sw,985/ph).toFixed(3);
+ let el=document.getElementById('printsheet');if(!el){el=document.createElement('div');el.id='printsheet';document.body.appendChild(el)}
+ el.innerHTML=`<section class="ps-page">${head('Layout de planta: resumen',1)}<div class="ps-k">${K.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}<div><span>Minutos por balón, ponderado</span><b>${f2(st.min)}</b></div></div>
+ <div class="ps-2"><div><h2>Referencias programadas</h2>${tb(['Código','Referencia','Construcción','Familia','#Unidades al mes','#% del total'],refRows)}</div>
+ <div><h2>Personas por célula</h2>${tb(two?['Célula','Operaciones','#Turno 1','#Turno 2','#Total','#Utilización']:['Célula','Operaciones','#Personas','#Utilización'],cellRowsP)}<p class="ps-note">Personas para operar la línea con ${scName(k)}${two?'':''}, eficiencia ${f0(+S.eff||0)}% y la programación de esta hoja.</p></div></div></section>
+ <section class="ps-page ps-plan ps-last">${head('Layout de planta: plano',2)}<div class="ps-plant" style="width:${PW}px;zoom:${pz}">${plantHTML(k)}${plantLegend2(k)}</div></section>
+`;
+ return true}
+function printLayout(){if(!buildPrintSheet())return;document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');const el=document.getElementById('printsheet');if(el)el.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),200)}
 function vLayoutM(){const st=progStats();
  return `<nav class="lsteps" aria-label="Pasos de la planeación"><a href="#paso1" data-act="goto1" class="on"><i>1</i><span><b>Programación de referencias</b><small id="st1">${f0(st.tot)} balones al mes, ${st.n} referencia${st.n===1?'':'s'}</small></span></a><a href="#paso2" data-act="goto2" class="${R&&!layStale?'on':''}" id="st2l"><i>2</i><span><b>Layout de planta</b><small id="st2">${!R?'Pendiente':layStale?'Por generar':'Generado con esta programación'}</small></span></a></nav>
  <section id="paso1" class="step">${mixEditor()}</section>
@@ -1474,6 +1520,7 @@ document.addEventListener('click',e=>{if(e.target.id==='scrim'){closeAll();retur
  if(a==='side'){if($('#dr').classList.contains('open')){$('#dr').classList.remove('open');$('#dr').setAttribute('inert','');DS=[]}lastF=b;$('#panel').classList.add('open');$('#panel').removeAttribute('inert');$('#scrim').classList.add('on');setTimeout(()=>{const f=$('#i-p-sal');f&&f.focus()},50)}
  if(a==='close')closeAll();if(a==='back'){DS.pop();renderD()}
  if(a==='mixclear'){S.mix={};save();recalc()}
+ if(a==='layprint'){printLayout();return}
  if(a==='laygen'){layStale=false;const lp=$('#laypart');if(lp){lp.innerHTML=layPart();progUpd()}else render();const p2=document.getElementById('paso2');if(p2)p2.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  if(a==='goto1'||a==='goto2'){e.preventDefault();const t=document.getElementById(a==='goto1'?'paso1':'paso2');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='menu'){document.body.classList.toggle('menu');return}
