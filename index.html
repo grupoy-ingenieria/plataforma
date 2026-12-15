@@ -1062,7 +1062,8 @@ function refreshMix(){const m=S.mix||{},act=ACT(),tot=act.reduce((a,x)=>a+(+m[x.
  for(const x of act){const q=+m[x.code]||0,c=document.getElementById('pc-'+x.code),tr=c&&c.closest('tr');if(c)c.textContent=tot&&q?pc(q/tot,1):'';if(tr)tr.classList.toggle('on',q>0)}
  const t=$('#mxtot');if(t)t.textContent=f0(tot);const sm=$('#mxsum');if(sm)sm.textContent=`${f0(tot)} balones al mes · ${act.filter(x=>+m[x.code]>0).length} referencias`;
  const ok=mixInfo(S)&&+S.sal>0&&+S.eff>0;if(ok){R=run(S);BF=buffers(R);SN=sens();$('#sub').textContent=`${f0(R.D)} balones al mes · ${scName(SCN())} · ventana ${mlab(R.cal.months[0].m)} a ${mlab(R.cal.months[11].m)}`}else R=null;
- syncBar();const lp=$('#laypart');if(lp&&tab==='layout'){layStale=!!R;lp.innerHTML=layPart();progUpd()}else render()}
+ syncBar();const lp=$('#laypart');if(lp&&tab==='layout'){layStale=!!R;lp.innerHTML=layPart();progUpd();pkUpd()}else render()}
+function pkUpd(){const pk=$('.phd .pk'),K=R?pageKeys(tab):[];if(pk)pk.innerHTML=K.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}
 let tmMix;
 
 /* ---------- 5. Balanceo ---------- */
@@ -1118,7 +1119,7 @@ let tmStaff;
 function refreshStaff(){if(!(mixInfo(S)&&+S.sal>0&&+S.eff>0))return;R=run(S);BF=buffers(R);SN=sens();syncBar();
  document.querySelectorAll('[data-pc]').forEach(el=>{el.textContent=cop(pCost(el.dataset.pc))});
  document.querySelectorAll('[data-pb]').forEach(el=>{el.innerHTML=perBreak(el.dataset.pb)});
- if(tab==='personal'){const p=$('#psum');if(p)p.innerHTML=personalSummary(SCN())}else if(tab==='layout'){const lp=$('#laypart');if(lp)lp.innerHTML=layPart()}else render()}
+ if(tab==='personal'){const p=$('#psum');if(p)p.innerHTML=personalSummary(SCN());pkUpd()}else if(tab==='layout'){const lp=$('#laypart');if(lp)lp.innerHTML=layPart()}else render()}
 /* ---------- Simulador: escenario real vs. supuesto ---------- */
 const SIMDEF=()=>({vol:100,sal:+S.sal,eff:+S.eff,aus:+S.aus,disp:+S.disp,colchon:+S.colchon,cif:+S.cif,mej:0,sc:SCN(),custom:0,mix:Object.assign({},S.mix)});
 const simP=()=>Object.assign(SIMDEF(),S.sim||{});
