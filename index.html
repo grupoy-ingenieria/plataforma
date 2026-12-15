@@ -583,6 +583,7 @@ td.up{color:#B42318;font-weight:700}td.dn{color:#2F6B12;font-weight:700}
  .ps-l{list-style:none;margin:0;padding:0}.ps-l li{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:3px 0;border-bottom:1px solid #E7E9EC}.ps-l b{font-weight:700}.ps-l em{font-style:normal;font-weight:900;text-align:right}.ps-l small{grid-column:1/3;color:#5B626B;font-size:7.5pt}.ps-l li.tot{border-bottom:0;border-top:1.5px solid #1A1E23}
  .ps-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.ps-2c .ps-t td{padding:3px 6px;font-size:8.5pt}
 }
+.pstat{font-size:13.5px;margin:0 0 14px;padding:10px 12px;border-radius:6px;line-height:1.45}.pstat p{margin:0 0 8px}.pstat.ok{background:#EEF5E6;color:#2F5A0F}.pstat.warn{background:#FFF4E5;color:#6E4A00;border-left:3px solid #E3A008}.pstat button{width:100%;min-height:40px;margin:0 0 6px}.pstat button.lnk{width:auto;min-height:32px;margin:0}
 </style></head>
 <body>
 <div class="shell">
@@ -1069,6 +1070,7 @@ function mixEditor(){const m=S.mix||{},st=progStats(),act=st.act,cons=[...new Se
  <aside class="card progs" aria-live="polite"><h3>Resumen de la programación</h3><div class="pbig"><b id="ps-tot">${f0(st.tot)}</b><span>balones al mes</span></div>
  <dl class="pkv"><div><dt>Referencias programadas</dt><dd id="ps-n">${st.n}</dd></div><div><dt>Minutos por balón, ponderado</dt><dd id="ps-min">${st.tot?f2(st.min):'—'}</dd></div></dl>
  <h4>Reparto por construcción</h4><div id="ps-dist">${progDist(st)}</div>
+ <div id="ps-plan">${progPlanHTML()}</div>
  <button class="pri wide" data-act="laygen"${st.tot?'':' disabled'}>Generar layout de planta</button>
  ${pfp?`<p class="note sm">¿Ya tiene un plan guardado? <a href="#escenarios">Cárguelo en Planes de producción</a>. Para conservar esta programación, guárdela allí como plan.</p>`:''}</aside></div>`}
 let mixOpen=true;document.addEventListener('toggle',e=>{if(e.target.id==='mixed')mixOpen=e.target.open},true);
@@ -1100,7 +1102,7 @@ function vLayoutM(){const st=progStats();
  <section id="paso1" class="step">${mixEditor()}</section>
  <section id="paso2" class="step"><div class="sth"><span class="stn">2</span><div><h2>Layout de planta</h2><p class="note">Distribución de la línea para la programación del paso 1: células, operarios, prensas y buffers de materia prima.</p></div></div><div id="laypart">${layPart()}</div></section>`}
 function progUpd(){const st=progStats(),m=S.mix||{};const set=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v};
- set('ps-tot',f0(st.tot));set('ps-n',st.n);set('ps-min',st.tot?f2(st.min):'—');set('ps-dist',progDist(st));set('st1',`${f0(st.tot)} balones al mes, ${st.n} referencia${st.n===1?'':'s'}`);
+ set('ps-tot',f0(st.tot));set('ps-plan',progPlanHTML());set('ps-n',st.n);set('ps-min',st.tot?f2(st.min):'—');set('ps-dist',progDist(st));set('st1',`${f0(st.tot)} balones al mes, ${st.n} referencia${st.n===1?'':'s'}`);
  [...new Set(st.act.map(x=>x.cons))].forEach(c=>{const g=st.act.filter(x=>x.cons===c).reduce((a,x)=>a+(+m[x.code]||0),0);set('gs-'+c.replace(/\W/g,''),g?f0(g):'')});
  GYQ('[data-act="laygen"]').forEach(b=>b.disabled=!st.tot);
  const s2=document.getElementById('st2'),l2=document.getElementById('st2l');if(s2)s2.textContent=!R?'Pendiente':layStale?'Por generar':'Generado con esta programación';if(l2)l2.classList.toggle('on',!!R&&!layStale)}
@@ -1511,7 +1513,7 @@ function onIn(e){const el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;if(e.
  if(k.startsWith('ps|')){const[,key,f]=k.split('|');S.salP=Object.assign({},S.salP);const d=Object.assign({},S.salP[key]);if(f==='n'){if(v.trim())d.n=v;else delete d.n}else{const q=Number(String(v).replace(/[^0-9]/g,''))||0;if(q>0)d[f]=q;else delete d[f]}if(Object.keys(d).length)S.salP[key]=d;else delete S.salP[key];save();
   document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>{if(x!==el)x.value=v});if(f!=='n'){clearTimeout(tmStaff);tmStaff=setTimeout(refreshStaff,350)}return}
  if(p[0]==='thb'){S.thB=(S.thB||DEF.thB).slice();S.thB[+p[1]]=num(v)}else if(p[0]==='mjt'){S.mjT=(S.mjT||DEF.mjT).slice();S.mjT[+p[1]]=num(v)}else if(k==='mjPreSub')S.mjPreSub=v;else if(p[0]==='t')S.t[+p[1]]=num(v);else if(p[0]==='sh')S.sh[+p[1]][+p[2]][+p[3]]=v;else if(p[0]==='bf')S.bf[+p[1]][p[2]]=num(v);else if(p[0]==='nf')S.nf[+p[1]][+p[2]]=v;
- else if(p[0]==='mix'){S.mix=Object.assign({},S.mix);const q=Number(String(v).replace(/[^0-9]/g,''))||0;if(q>0)S.mix[p[1]]=q;else delete S.mix[p[1]];save();clearTimeout(tmMix);tmMix=setTimeout(refreshMix,350);return}
+ else if(p[0]==='mix'){S.mix=Object.assign({},S.mix);const q=Number(String(v).replace(/[^0-9]/g,''))||0;if(q>0)S.mix[p[1]]=q;else delete S.mix[p[1]];save();progDraftSave();clearTimeout(tmMix);tmMix=setTimeout(refreshMix,350);return}
  else if(k==='start'){if(!/^\d{4}-\d{2}$/.test(v))return;S.start=v}else if(k==='aduBase')S[k]=v;else S[k]=el.type==='checkbox'?v:num(v);document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>{if(x!==el&&x.type!=='checkbox')x.value=v});save();sched()}
 document.addEventListener('input',onIn);document.addEventListener('change',onIn);
 document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&k.startsWith('mix-')){const q=+(S.mix||{})[k.slice(4)]||0;e.target.value=q?f0(q):''}if(k&&k.startsWith('ps|')&&!k.endsWith('|n')){const[,key,f]=k.split('|'),q=+pData(key)[f]||0;e.target.value=q?f0(q):''}});
@@ -1525,7 +1527,8 @@ document.addEventListener('click',e=>{if(e.target.id==='scrim'){closeAll();retur
  const a=b.dataset.act;
  if(a==='side'){if($('#dr').classList.contains('open')){$('#dr').classList.remove('open');$('#dr').setAttribute('inert','');DS=[]}lastF=b;$('#panel').classList.add('open');$('#panel').removeAttribute('inert');$('#scrim').classList.add('on');setTimeout(()=>{const f=$('#i-p-sal');f&&f.focus()},50)}
  if(a==='close')closeAll();if(a==='back'){DS.pop();renderD()}
- if(a==='mixclear'){S.mix={};save();recalc()}
+ if(a==='mixclear'){S.mix={};save();progDraftSave();recalc()}
+ if(a==='progreset'){progDraftClear();pfApply();render();return}
  if(a==='layprint'){printLayout();return}
  if(a==='laygen'){layStale=false;const lp=$('#laypart');if(lp){lp.innerHTML=layPart();progUpd()}else render();const p2=document.getElementById('paso2');if(p2)p2.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  if(a==='goto1'||a==='goto2'){e.preventDefault();const t=document.getElementById(a==='goto1'?'paso1':'paso2');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1991,14 +1994,34 @@ async function tSave(){const D=tDraft(),err=$('#pf-terr');err.textContent='Guard
   PF.ui.tdr=null;pfToast(`<b>Tiempos estándar ${first?'aplicados':'guardados'}</b><span>${n} referencia${n===1?'':'s'} actualizada${n===1?'':'s'}</span>`);pfApply();render()}catch(e){err.textContent='No se pudo guardar: '+e.message}}
 async function tBalSave(){const it=(PF.data.parametros||[]).find(p=>p.Title==='bal');try{await pfSave('parametros',{Title:'bal',Valor:JSON.stringify(BAL_S),Grupo:'avanzado'},it&&it.id)}catch(e){pfToast('<b>No se pudo guardar</b><span>'+esc(e.message)+'</span>')}}
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;
- if(el.dataset.ptd){const i=el.dataset.ptd.lastIndexOf('|'),k=el.dataset.ptd.slice(0,i),j=+el.dataset.ptd.slice(i+1),D=tDraft();D.g[k]=D.g[k].slice();D.g[k][j]=Math.max(0,+el.value||0);render()}
+ if(el.dataset.ptd){const i=el.dataset.ptd.lastIndexOf('|'),k=el.dataset.ptd.slice(0,i),j=+el.dataset.ptd.slice(i+1),D=tDraft();D.touched=true;D.g[k]=D.g[k].slice();D.g[k][j]=Math.max(0,+el.value||0);render()}
  if(el.dataset.ptb&&can('tiempos')){BAL_S[el.dataset.ptb]=Math.max(0,+el.value||0);THB_K='';recalc();tBalSave()}});
 
+
+// Programación en curso: se guarda en este navegador hasta que se guarde en un plan
+const progKey=()=>'gy-prog-'+((PF.me&&PF.me.email)||'');
+let progT=null,progBusy=false;
+function progDraftSave(){if(typeof PF==='undefined'||!PF.on||!PF.me)return;const sc=pfScenario();try{localStorage.setItem(progKey(),JSON.stringify({plan:sc?sc.id:null,mix:S.mix||{},at:Date.now()}))}catch(e){}
+ if(sc&&can('escenarios')){PF.progPend=true;clearTimeout(progT);progT=setTimeout(progPush,1200);const el=document.getElementById('ps-plan');if(el)el.innerHTML=progPlanHTML()}}
+async function progPush(){clearTimeout(progT);const sc=pfScenario();if(!sc||!can('escenarios'))return;if(progBusy){progT=setTimeout(progPush,800);return}progBusy=true;const mix=Object.assign({},S.mix||{});
+ try{await pfSave('escenarios',{Title:sc.Title,Mezcla:JSON.stringify(mix)},sc.id);if(JSON.stringify(mix)===JSON.stringify(S.mix||{})){progDraftClear();PF.progPend=false}}catch(e){pfErr(e)}finally{progBusy=false;const el=document.getElementById('ps-plan');if(el)el.innerHTML=progPlanHTML();xlStatus()}}
+function progDraftGet(){if(typeof PF==='undefined'||!PF.on||!PF.me)return null;try{return JSON.parse(localStorage.getItem(progKey())||'null')}catch(e){return null}}
+function progDraftClear(){try{localStorage.removeItem(progKey())}catch(e){}}
+function planActiveSave(id){PF.active=id;try{id?localStorage.setItem('gy-plan-'+((PF.me&&PF.me.email)||''),id):localStorage.removeItem('gy-plan-'+((PF.me&&PF.me.email)||''))}catch(e){}}
+function progDirty(){const sc=pfScenario();if(!sc)return Object.keys(S.mix||{}).length>0;const a=JSON.stringify(Object.fromEntries(Object.entries(jp(sc.Mezcla,{})).filter(([,q])=>+q>0).sort())),b=JSON.stringify(Object.fromEntries(Object.entries(S.mix||{}).filter(([,q])=>+q>0).sort()));return a!==b}
+function progPlanHTML(){if(typeof PF==='undefined'||!PF.on)return'';const sc=pfScenario(),d=progDirty(),e=can('escenarios');
+ if(e&&sc)return PF.progPend||progBusy?`<p class="pstat">Guardando en el plan <b>${esc(sc.Title)}</b>…</p>`:d?`<div class="pstat warn"><p>No se pudo guardar en el plan. Sus cambios siguen en este navegador.</p><button data-pfa="scupd">Reintentar guardar en «${esc(sc.Title)}»</button></div>`:`<p class="pstat ok">Guardado en el plan <b>${esc(sc.Title)}</b>. Los cambios se guardan solos.</p>`;
+ if(!d)return`<p class="pstat ok">Coincide con el plan <b>${esc(sc?sc.Title:'')}</b>.</p>`;
+ return`<div class="pstat warn"><p>Cambios guardados solo en este navegador. Para que los vean los demás, guárdelos en el plan.</p>${e&&sc?`<button data-pfa="scupd">Guardar en el plan «${esc(sc.Title)}»</button>`:''}<button class="lnk" data-act="progreset">Volver a la programación del plan</button></div>`}
+function pfPending(){if(typeof PF==='undefined'||!PF.on||!PF.me)return'';const r=[];if(PF.pend||pfBusy)r.push('parámetros');if(PF.progPend||progBusy)r.push('programación');
+ if(PF.ui&&PF.ui.editDirty&&PF.ui.edit)r.push('ficha de referencia');const D=PF.ui&&PF.ui.tdr;if(D&&D.touched&&can('tiempos')&&(!D.applied||JSON.stringify(D.g)!==JSON.stringify(D.base)))r.push('tiempos estándar');return r.join(', ')}
+window.addEventListener('beforeunload',e=>{const p=pfPending();if(p){if(PF.pend)pfPush();if(PF.progPend)progPush();e.preventDefault();e.returnValue='Hay cambios sin guardar: '+p;return e.returnValue}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&typeof PF!=='undefined'&&PF.on){if(PF.pend)pfPush();if(PF.progPend)progPush()}});
 function pfToX(){const d=PF.data,mats=d.materiales||[],LN={};(d.lineas||[]).forEach(l=>(LN[l.Title]=LN[l.Title]||[]).push(l));
  const refs=[],skip=[];(d.referencias||[]).forEach(r=>{const t=refTimes(r)||[0,0,0,0,0,0,0,0];if(r.Estado!=='Activa'||!['Laminado','Thermotech'].includes(r.Construccion)||!(t.slice(1).reduce((a,b)=>a+b,0)>0)){skip.push(r.Title);return}
   const c=pfRefCost(r,LN[r.Title]||[],mats);refs.push({code:r.Title,name:r.Nombre||r.Title,fam:r.Familia||'',cons:r.Construccion,tc:t,mp:c.mp,est:+r.Estampado||0,pre:c.pre?c.pre.code:'',prePrice:c.pre?c.pre.price:0,cu:c.cu?c.cu.code:'',cuM2:c.cu?c.cu.q:0,cuPrice:c.cu?c.cu.price:0})});
  const P={},pv=Object.fromEntries((d.parametros||[]).map(p=>[p.Title,jp(p.Valor,null)]));Object.entries(pv).forEach(([k,v])=>{if(!['mjT','thB','sh','bf','bal'].includes(k)&&v!=null)P[k]=v});
- const sc=pfScenario();let mix=sc?jp(sc.Mezcla,{}):{};mix=Object.fromEntries(Object.entries(mix).filter(([c,q])=>+q>0&&refs.some(r=>r.code===c)));
+ const sc=pfScenario();let mix=sc?jp(sc.Mezcla,{}):{};const dr=progDraftGet();if(dr&&dr.mix&&(dr.plan||null)===(sc?sc.id:null))mix=dr.mix;mix=Object.fromEntries(Object.entries(mix).filter(([c,q])=>+q>0&&refs.some(r=>r.code===c)));
  const salP={};(d.personal||[]).forEach(p=>{const o={};if(p.Nombre)o.n=p.Nombre;if(+p.Salario>0)o.s=+p.Salario;if(+p.Otros>0)o.b=+p.Otros;if(+p.NoSalarial>0)o.ns=+p.NoSalarial;if(Object.keys(o).length)salP[p.Title]=o});
  return{P,mix,refs,skip,bal:pv.bal||BAL0,mjT:pv.mjT||DEF.mjT,thB:pv.thB||DEF.thB,sh:pv.sh||DEF.sh,bf:pv.bf||DEF.bf,salP,warn:[],ch:[],xc:null,file:'Plataforma · '+(sc?sc.Title:'sin plan'),at:nowISO()}}
 function pfScenario(){const E=PF.data.escenarios||[];return E.find(e=>e.id===PF.active)||E.find(e=>e.Predeterminado)||E[0]||null}
@@ -2139,7 +2162,7 @@ async function refSave(st){const D=PF.ui.edit,err=$('#pf-referr'),r=draftRef(D),
   for(const[i,l]of lns.entries()){const f2={Title:r.Title,Material:l.Material,Etiqueta:l.Etiqueta||tipoN(tipoOf(l.Material)),Cantidad:+l.Cantidad||0,Merma:+l.Merma||0,Orden:i+1};
    if(l.id&&old.some(o=>o.id===l.id)){keep.add(l.id);const o=old.find(o=>o.id===l.id);if(['Material','Etiqueta','Cantidad','Merma','Orden'].some(k=>String(o[k])!==String(f2[k])))await pfSave('lineas',f2,l.id)}else{const it=await pfSave('lineas',f2);l.id=it.id;keep.add(it.id)}}
   for(const o of old)if(!keep.has(o.id))await pfDel('lineas',o.id);
-  PF.ui.edit=null;pfToast(`<b>Referencia ${st==='Activa'?'activada':st==='Inactiva'?'inactivada':'guardada'}</b><span>${esc(r.Title)} · ${esc(r.Nombre)}</span>`);location.hash='fichas/'+encodeURIComponent(r.Title);pfApply();route()}catch(e){err.textContent='No se pudo guardar: '+e.message}}
+  PF.ui.edit=null;PF.ui.editDirty=false;pfToast(`<b>Referencia ${st==='Activa'?'activada':st==='Inactiva'?'inactivada':'guardada'}</b><span>${esc(r.Title)} · ${esc(r.Nombre)}</span>`);location.hash='fichas/'+encodeURIComponent(r.Title);pfApply();route()}catch(e){err.textContent='No se pudo guardar: '+e.message}}
 
 /* ---------- Planes de producción ---------- */
 function vEscenarios(){const E=PF.data.escenarios||[],act=pfScenario(),cur=JSON.stringify(Object.fromEntries(Object.entries(S.mix||{}).sort())),e=can('escenarios');
@@ -2201,7 +2224,7 @@ async function pfEnter(){PF.me.role=await PF.db.myRole(PF.me.email);
   if(u&&u.Estado!=='Rechazado'&&u.Estado!=='Aprobado'){pfGate('pending',{st:u.Estado});return}if(u&&u.Estado==='Rechazado'){pfGate('pending',{st:'Rechazado'});return}pfGate('request');return}
  pfGate('loading',{msg:'Cargando materias primas, referencias y parámetros…'});await pfLoad();
  const pv=Object.fromEntries((PF.data.parametros||[]).map(p=>[p.Title,jp(p.Valor,null)]));Object.entries(pv).forEach(([k,v])=>{if(v!=null&&!['bal'].includes(k))S[k]=v});
- EDHOOK=can('parametros')?null:edTrack;GRHOOK=pfQueue;pfNav();whoChip();pfApply();pfGate(null);route();
+ try{const pa=localStorage.getItem('gy-plan-'+PF.me.email);if(pa&&(PF.data.escenarios||[]).some(s=>s.id===pa))PF.active=pa}catch(e){}EDHOOK=can('parametros')?null:edTrack;GRHOOK=pfQueue;pfNav();whoChip();pfApply();pfGate(null);route();
  if(can('usuariosAprobar')){const n=(PF.data.usuarios||[]).filter(u=>u.Estado==='Pendiente').length;if(n)pfToast(`<b>${n} solicitud${n>1?'es':''} de acceso pendiente${n>1?'s':''}</b><span><a href="#usuarios">Revisar en Usuarios y accesos ›</a></span>`)}}
 function pfNav(){PFP.forEach(id=>{if(!TABS.some(t=>t[0]===id))TABS.push([id,PFT[id],{tiempos:vTiempos,materiales:vMateriales,fichas:vFichas,construcciones:vConstrucciones,escenarios:vEscenarios,usuarios:vUsuarios,auditoria:vAuditoria}[id]]);ICO[id]=PFICO[id];PDESC[id]=PFDESC[id]});
  if(!NAVG.some(g=>/Datos maestros/.test(g[0]))){const n=i=>`<span class="ngn">${i}</span>`;NAVG.length=0;
@@ -2389,11 +2412,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-pfa]
  case 'tdel':{const D=tDraft();delete D.g[b.dataset.tk];render();break}
  case 'refdup':{const D=PF.ui.edit;PF.ui.dup={r:clone(D.r),lines:clone(D.lines),t:D.t.slice()};PF.ui.edit=null;location.hash='fichas/nueva';break}
  case 'refdel':{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar: eliminar la referencia y sus materiales';break}const D=PF.ui.edit;for(const l of(PF.data.lineas||[]).filter(l=>l.Title===D.orig))await pfDel('lineas',l.id);await pfDel('referencias',D.id);PF.ui.edit=null;location.hash='fichas';pfApply();break}
- case 'scnew':{const n=$('#pf-scn').value.trim();if(!n){$('#pf-scn').focus();break}const it=await pfSave('escenarios',{Title:n,Mezcla:JSON.stringify(S.mix||{}),Notas:'',Predeterminado:false});PF.active=it.id;render();xlStatus();pfToast('<b>Plan guardado</b><span>'+esc(n)+'</span>');break}
- case 'scupd':{const s=pfScenario();await pfSave('escenarios',{Title:s.Title,Mezcla:JSON.stringify(S.mix||{})},s.id);render();pfToast('<b>Plan actualizado</b><span>'+esc(s.Title)+'</span>');break}
- case 'scuse':PF.active=id;pfApply();render();break;
+ case 'scnew':{const n=$('#pf-scn').value.trim();if(!n){$('#pf-scn').focus();break}const it=await pfSave('escenarios',{Title:n,Mezcla:JSON.stringify(S.mix||{}),Notas:'',Predeterminado:false});planActiveSave(it.id);progDraftClear();render();xlStatus();pfToast('<b>Plan guardado</b><span>'+esc(n)+'</span>');break}
+ case 'scupd':{const s=pfScenario();await pfSave('escenarios',{Title:s.Title,Mezcla:JSON.stringify(S.mix||{})},s.id);progDraftClear();render();pfToast('<b>Plan actualizado</b><span>'+esc(s.Title)+'</span>');break}
+ case 'scuse':planActiveSave(id);progDraftClear();pfApply();render();break;
  case 'scdef':{for(const s of(PF.data.escenarios||[]))if(s.Predeterminado||s.id===id)await pfSave('escenarios',{Title:s.Title,Predeterminado:s.id===id},s.id);render();break}
- case 'scdel':{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar';break}await pfDel('escenarios',id);if(PF.active===id)PF.active=null;pfApply();break}
+ case 'scdel':{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar';break}await pfDel('escenarios',id);if(PF.active===id)planActiveSave(null);pfApply();break}
  case 'uok':await uDecide(id,true,document.querySelector(`[data-rq="${id}"]`).value);break;
  case 'uno':{const m=(document.querySelector(`[data-rqm="${id}"]`)||{}).value||'';await uDecide(id,false,'',m);break}
  case 'unew':await uCreate(b.closest('form'));break;
@@ -2405,22 +2428,23 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-pfa]
 document.addEventListener('change',async e=>{const el=e.target;if(!PF.on)return;
  if(el.dataset.urole){const u=PF.data.usuarios.find(x=>x.id===el.dataset.urole);try{await PF.db.setRoleGroup(u.Title,el.value);await pfSave('usuarios',{Title:u.Title,Rol:el.value,DecididoPor:PF.me.email,FechaDecision:nowISO()},u.id);pfToast(`<b>Rol cambiado</b><span>${esc(u.Nombre||u.Title)}: ${ROLES[el.value]}</span>`)}catch(err){pfErr(err)}return}
  if(el.dataset.pfu&&el.tagName==='SELECT'){pfU(el);return}
- if(el.dataset.pfe==='Construccion'){const D=PF.ui.edit;D.r.Construccion=el.value;D.lines=tplLines(el.value,D.lines.filter(l=>l.Material));$('#pf-lines').innerHTML=linesHTML(D,'');$('#pf-sum').innerHTML=sumHTML(D);const tt=$('#pf-times');if(tt)tt.innerHTML=timesHTML(D);return}
+ if(el.dataset.pfe==='Construccion'){const D=PF.ui.edit;PF.ui.editDirty=true;D.r.Construccion=el.value;D.lines=tplLines(el.value,D.lines.filter(l=>l.Material));$('#pf-lines').innerHTML=linesHTML(D,'');$('#pf-sum').innerHTML=sumHTML(D);const tt=$('#pf-times');if(tt)tt.innerHTML=timesHTML(D);return}
  if(el.dataset.pfl&&el.tagName==='SELECT'){pfL(el);$('#pf-lines').innerHTML=linesHTML(PF.ui.edit,'');$('#pf-sum').innerHTML=sumHTML(PF.ui.edit)}});
 function pfU(el){const p=el.dataset.pfu.split('.');if(p.length===2)PF.ui[p[0]][p[1]]=el.value;else PF.ui[p[0]]=el.value;render()}
 function pfL(el){const[i,f]=el.dataset.pfl.split('|'),l=PF.ui.edit.lines[+i];l[f]=f==='Material'?el.value:el.value;if(f==='Material')l._tipo=tipoOf(el.value)||l._tipo}
 document.addEventListener('input',e=>{const el=e.target;if(!PF.on)return;
  if(el.dataset.pfu&&el.tagName==='INPUT'){pfU(el);return}
  const D=PF.ui.edit;if(!D)return;
- if(el.dataset.pfe&&el.dataset.pfe!=='Construccion'){D.r[el.dataset.pfe]=el.type==='number'?el.value:el.value;$('#pf-sum').innerHTML=sumHTML(D);if(['Talla','Familia','Nombre'].includes(el.dataset.pfe)){const tt=$('#pf-times');if(tt)tt.innerHTML=timesHTML(D)}return}
- if(el.dataset.pft){D.t[+el.dataset.pft]=el.value;$('#pf-sum').innerHTML=sumHTML(D);return}
+ if(el.dataset.pfe&&el.dataset.pfe!=='Construccion'){PF.ui.editDirty=true;D.r[el.dataset.pfe]=el.type==='number'?el.value:el.value;$('#pf-sum').innerHTML=sumHTML(D);if(['Talla','Familia','Nombre'].includes(el.dataset.pfe)){const tt=$('#pf-times');if(tt)tt.innerHTML=timesHTML(D)}return}
+ if(el.dataset.pft){PF.ui.editDirty=true;D.t[+el.dataset.pft]=el.value;$('#pf-sum').innerHTML=sumHTML(D);return}
  if(el.dataset.pfl&&el.tagName==='INPUT'){pfL(el);const tr=el.closest('tr'),l=D.lines[+el.dataset.pfl.split('|')[0]],m=(PF.data.materiales||[]).find(x=>x.Title===l.Material);if(m)tr.children[5].innerHTML='<b>'+cop((+l.Cantidad||0)*(1+(+l.Merma||0)/100)*(+m.Precio||0))+'</b>';$('#pf-sum').innerHTML=sumHTML(D)}});
 // Guardado automático de parámetros y salarios (solo roles con permiso)
-let pfT=null;function pfQueue(){if(!PF.on||!PF.me||APPLYING)return;clearTimeout(pfT);pfT=setTimeout(pfPush,1200)}
-async function pfPush(){try{if(can('parametros')){const P=PF.data.parametros||[],keys=[...new Set([...XP.map(x=>x[1]),'start','mjT','thB','sh','bf'])];
-  for(const k of keys){if(S[k]===undefined)continue;const it=P.find(p=>p.Title===k),v=JSON.stringify(S[k]);if(!it||it.Valor!==v)await pfSave('parametros',{Title:k,Valor:v,Grupo:['mjT','thB','sh','bf'].includes(k)?'avanzado':'general'},it&&it.id)}}
+let pfT=null;function pfQueue(){if(!PF.on||!PF.me||APPLYING)return;if(!can('parametros')&&!can('personal'))return;PF.pend=true;clearTimeout(pfT);pfT=setTimeout(pfPush,1200)}
+let pfBusy=false,pfAgain=false;
+async function pfPush(){clearTimeout(pfT);if(pfBusy){pfAgain=true;return}pfBusy=true;PF.pend=false;try{if(can('parametros')){const P=PF.data.parametros||[],keys=Object.keys(DEF).filter(k=>!['salP','mix'].includes(k));
+  for(const k of keys){if(S[k]===undefined)continue;const it=P.find(p=>p.Title===k),v=JSON.stringify(S[k]);if(!it||it.Valor!==v)await pfSave('parametros',{Title:k,Valor:v,Grupo:typeof S[k]==='object'?'avanzado':'general'},it&&it.id)}}
  if(can('personal')){const P=PF.data.personal||[],cur=S.salP||{};for(const[k,d]of Object.entries(cur)){const it=P.find(p=>p.Title===k),f={Title:k,Nombre:d.n||'',Salario:+d.s||null,Otros:+d.b||null,NoSalarial:+d.ns||null};if(!it||['Nombre','Salario','Otros','NoSalarial'].some(c=>String(it[c]??'')!==String(f[c]??'')))await pfSave('personal',f,it&&it.id)}
-  for(const it of P)if(!cur[it.Title])await pfDel('personal',it.id)}xlStatus()}catch(e){pfErr(e)}}
+  for(const it of P)if(!cur[it.Title])await pfDel('personal',it.id)}xlStatus()}catch(e){PF.pend=true;pfErr(e)}finally{pfBusy=false;if(pfAgain){pfAgain=false;pfPush()}}}
 function pfDet(key){const p=key.split('~');if(p[1]==='tipos')return tiposDet();if(p[1]==='mat')return matForm(p[2]);if(p[1]==='cons')return consForm(p[2]);if(p[1]==='me')return meDet();return{t:'',h:''}}
 function meDet(){const sc=pfScenario(),n=edCount();return{t:'Su sesión',h:`<div class="dk">${kv('Usuario',esc(PF.me.name||''))}${kv('Correo',esc(PF.me.email))}${kv('Rol',esc(ROLES[PF.me.role]||''))}${kv('Plan en uso',esc(sc?sc.Title:'—'))}</div>
  <p class="note">${ROLE_DESC[PF.me.role]||''}</p>${can('parametros')?'<div class="alert g">Los cambios que haga en Supuestos del cálculo y en salarios se guardan para todos.</div>':'<div class="alert">Los cambios que haga en los supuestos del cálculo son solo una simulación en su navegador; los parámetros oficiales los define el Ingeniero de desarrollo.</div>'}
