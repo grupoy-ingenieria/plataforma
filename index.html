@@ -556,8 +556,7 @@ td.up{color:#B42318;font-weight:700}td.dn{color:#2F6B12;font-weight:700}
 .lyact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lyact button.pri{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 #printsheet{display:none}
 @media print{
- @page{size:A4 landscape;margin:9mm}
- @page plano{size:A4 portrait;margin:8mm}
+ @page{size:A4 portrait;margin:7mm}
  .ps-plan{page:plano}
  .ps-plan .ps-h{margin-bottom:6px}.ps-plan .ps-h img{height:30px}.ps-plan .ps-h b{font-size:13pt}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -576,6 +575,12 @@ td.up{color:#B42318;font-weight:700}td.dn{color:#2F6B12;font-weight:700}
  .ps-t tr{break-inside:avoid}
  .ps-note{color:#5B626B;font-size:8.5pt;margin:6px 0 8px}
  .ps-plant .tipx{display:none}
+ .ps-one{break-inside:avoid}.ps-one .ps-h{margin-bottom:8px}.ps-one .ps-h img{height:30px}.ps-one .ps-h b{font-size:14pt}
+ .ps-body{display:flex;gap:14px;align-items:flex-start}
+ .ps-side{flex:none;font-size:8.5pt;line-height:1.3;border:0!important;position:static!important;box-shadow:none!important;background:none!important;height:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;padding:0!important}
+ .ps-kv{border-bottom:1px solid #DCDFE3;padding:5px 0}.ps-kv span{display:block;color:#5B626B;font-size:7.5pt}.ps-kv b{font-size:13pt;font-weight:900}
+ .ps-side h2{font-size:9.5pt!important;margin:12px 0 4px!important;padding-bottom:3px;border-bottom:1.5px solid #1A1E23}
+ .ps-l{list-style:none;margin:0;padding:0}.ps-l li{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:3px 0;border-bottom:1px solid #E7E9EC}.ps-l b{font-weight:700}.ps-l em{font-style:normal;font-weight:900;text-align:right}.ps-l small{grid-column:1/3;color:#5B626B;font-size:7.5pt}.ps-l li.tot{border-bottom:0;border-top:1.5px solid #1A1E23}
  .ps-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.ps-2c .ps-t td{padding:3px 6px;font-size:8.5pt}
 }
 </style></head>
@@ -1079,14 +1084,15 @@ function buildPrintSheet(){if(!R)return false;const k=SCN(),sc=R[k],two=k==='B',
  const cellRowsP=sc.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.ops)}</td>${two?`<td class="n">${f0(r.G||0)}</td><td class="n">${f0(r.H||0)}</td>`:''}<td class="n"><b>${f0(r.I)}</b></td><td class="n">${pc(r.K)}</td></tr>`).join('')+`<tr class="tot"><td colspan="2">Total de personas</td>${two?`<td class="n">${f0(sc.G)}</td><td class="n">${f0(sc.H)}</td>`:''}<td class="n">${f0(sc.I)}</td><td></td></tr>`;
  const prow=x=>`<tr><td class="n">${x.n}</td><td>${esc(x.cellName)}</td>${two?`<td>T${x.tn}</td>`:''}<td>${esc(puesto(x))}</td></tr>`,half=Math.ceil(sf.list.length/2),ph2=two?['#N.º','Célula','Turno','Puesto']:['#N.º','Célula','Puesto'];
  const puestos=sf.list.map(x=>`<tr><td class="n">${x.n}</td><td>${esc(x.cellName)}</td>${two?`<td>Turno ${x.tn}</td>`:''}<td>${esc(puesto(x))}</td></tr>`).join('');
- const head=(t,pg)=>`<header class="ps-h">${logo?`<img src="${logo}" alt="Grupo Y">`:''}<div><b>${t}</b><span>${plan?esc(plan)+' · ':''}${scName(k)} · ${f0(st.tot)} balones al mes</span></div><small>${hoy}<br>Hoja ${pg} de 2</small></header>`;
+ const head=(t,pg)=>`<header class="ps-h">${logo?`<img src="${logo}" alt="Grupo Y">`:''}<div><b>${t}</b><span>${plan?esc(plan)+' · ':''}${scName(k)} · ${f0(st.tot)} balones al mes</span></div><small>${hoy}</small></header>`;
  const PW=1120,tm=document.createElement('div');tm.style.cssText=`position:absolute;left:-99999px;top:0;width:${PW}px;visibility:hidden`;tm.className='gyprintm';tm.innerHTML=plantHTML(k)+plantLegend2(k);(document.querySelector('main')||document.body).appendChild(tm);const ph=tm.scrollHeight||1900,sw=Math.max(PW,tm.scrollWidth,tm.firstElementChild?tm.firstElementChild.scrollWidth+24:0);tm.remove();const pz=Math.min(1,700/sw,985/ph).toFixed(3);
  let el=document.getElementById('printsheet');if(!el){el=document.createElement('div');el.id='printsheet';document.body.appendChild(el)}
- el.innerHTML=`<section class="ps-page">${head('Layout de planta: resumen',1)}<div class="ps-k">${K.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}<div><span>Minutos por balón, ponderado</span><b>${f2(st.min)}</b></div></div>
- <div class="ps-2"><div><h2>Referencias programadas</h2>${tb(['Código','Referencia','Construcción','Familia','#Unidades al mes','#% del total'],refRows)}</div>
- <div><h2>Personas por célula</h2>${tb(two?['Célula','Operaciones','#Turno 1','#Turno 2','#Total','#Utilización']:['Célula','Operaciones','#Personas','#Utilización'],cellRowsP)}<p class="ps-note">Personas para operar la línea con ${scName(k)}${two?'':''}, eficiencia ${f0(+S.eff||0)}% y la programación de esta hoja.</p></div></div></section>
- <section class="ps-page ps-plan ps-last">${head('Layout de planta: plano',2)}<div class="ps-plant" style="width:${PW}px;zoom:${pz}">${plantHTML(k)}${plantLegend2(k)}</div></section>
-`;
+ const SIDE=180,pz1=Math.min(1,(740-SIDE-14)/sw,1000/ph).toFixed(3);
+ el.innerHTML=`<section class="ps-one">${head('Layout de planta',1)}<div class="ps-body"><div class="ps-plant" style="width:${PW}px;zoom:${pz1}">${plantHTML(k)}${plantLegend2(k)}</div>
+ <aside class="ps-side" style="width:${SIDE}px">${K.map(([l,v])=>`<div class="ps-kv"><span>${l}</span><b>${v}</b></div>`).join('')}<div class="ps-kv"><span>Minutos por balón, ponderado</span><b>${f2(st.min)}</b></div>
+ <h2>Referencias programadas</h2><ul class="ps-l">${act.map(x=>`<li><b>${esc(x.code)}</b><em>${f0(+m[x.code]||0)}</em>${act.length>12?'':`<small>${esc(x.name)}</small>`}</li>`).join('')}<li class="tot"><b>Total</b><em>${f0(st.tot)}</em><small>unidades al mes</small></li></ul>
+ <h2>Personas por célula</h2><ul class="ps-l">${sc.rows.map(r=>`<li><b>${esc(r.name)}</b><em>${two?`${f0(r.G||0)} + ${f0(r.H||0)}`:f0(r.I)}</em></li>`).join('')}<li class="tot"><b>Total</b><em>${two?`${f0(sc.G)} + ${f0(sc.H)} = ${f0(sc.I)}`:f0(sc.I)}</em></li></ul>
+ <p class="ps-note">${scName(k)}${two?' (turno 1 + turno 2)':''}, eficiencia ${f0(+S.eff||0)}%.</p></aside></div></section>`;
  return true}
 function printLayout(){if(!buildPrintSheet())return;document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');const el=document.getElementById('printsheet');if(el)el.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),200)}
 function vLayoutM(){const st=progStats();
