@@ -588,6 +588,34 @@ td.up{color:#B42318;font-weight:700}td.dn{color:#2F6B12;font-weight:700}
  .ps-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.ps-2c .ps-t td{padding:3px 6px;font-size:8.5pt}
 }
 .pstat{font-size:13.5px;margin:0 0 14px;padding:10px 12px;border-radius:6px;line-height:1.45}.pstat p{margin:0 0 8px}.pstat.ok{background:#EEF5E6;color:#2F5A0F}.pstat.warn{background:#FFF4E5;color:#6E4A00;border-left:3px solid #E3A008}.pstat button{width:100%;min-height:40px;margin:0 0 6px}.pstat button.lnk{width:auto;min-height:32px;margin:0}
+
+/* ---------- Añadir nueva construcción (v25) ---------- */
+.wzcta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-left:4px solid var(--cor)!important;margin:0 0 26px}
+.wzcta h3{margin:0 0 4px;font-size:19px}.wzcta .note{margin:0}.wzcta .btn.pri,.wzcta button.pri{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;font-size:15.5px;text-decoration:none}
+h2.wzsub{font-size:20px;margin:0}
+.wz{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.wzm{display:grid;gap:16px}
+.wzc{padding:20px 24px!important}.wzc.lock{opacity:.55}
+.wzh{display:flex;align-items:center;gap:12px;margin:0 0 14px}.wzh h3{margin:0;font-size:18px}
+.wzn{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--carbon);color:#fff;font-weight:900;font-size:15px}.wzn.ok{background:#3E7B13}
+.wzc.lock .wzh{margin:0 0 6px}.wzc.lock .note{margin:0 0 0 44px}
+.wzv{background:#FFF6F3;border:1px solid #F8C9BE;border-left:4px solid var(--cor);border-radius:8px;padding:14px 18px}.wzv p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.wzv .chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:40px;cursor:pointer}.wzv .chk input{width:20px;height:20px;accent-color:var(--cord)}
+.wzopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 16px}
+.wzo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px 16px;min-height:76px;cursor:pointer}
+.wzo b{font-size:17px}.wzo span{font-size:13.5px;color:var(--mut);font-weight:400}.wzo:hover{border-color:var(--cor)}.wzo.on{border-color:var(--cord);background:#FFF6F3;box-shadow:inset 0 0 0 1px var(--cord)}
+.wzt{display:flex;flex-direction:column;gap:6px;max-width:260px;font-weight:700;font-size:14px}.wzt select{min-height:44px}
+.wzl select{width:100%;min-height:40px;max-width:520px}.wzl input{width:90px;min-height:38px;text-align:right}.wzl td{vertical-align:top}
+.wzc .g4 label.inf{opacity:.6}
+.wza{position:sticky;top:86px}.wzs{padding:20px 22px!important}.wzs h3{margin:0 0 10px}.wzs h4{margin:16px 0 8px;font-size:14px}
+.wzs dl{margin:0}.wzs dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line2);font-size:14px}.wzs dd{margin:0;font-weight:700}.wzs .tot{border-bottom:0;border-top:1.5px solid var(--ink)}.wzs .tot dd{font-size:18px}
+.wzs .alist{max-height:220px;overflow:auto;font-size:13.5px;margin:0 0 14px;padding-left:18px}.wzs .ok{color:#2F5A0F;font-weight:700}
+.wzs button.wide{margin-top:6px}.wzs .lnk{margin-top:10px}
+@media(max-width:1100px){.wz{grid-template-columns:1fr}.wza{position:static}}
+.wzc .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.wzc .g4 label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700;min-width:0}.wzc .g4 input{width:100%;min-height:42px;box-sizing:border-box}
+@media(max-width:900px){.wzc .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wzl{table-layout:fixed;width:100%}.wzl th:nth-child(1){width:130px}.wzl th:nth-child(3){width:128px}.wzl th:nth-child(4){width:84px}.wzl th:nth-child(5){width:86px}.wzl select{min-width:0;width:100%}.wzl input{width:70px}.wzl td{padding-left:6px;padding-right:6px}
+.wza{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;height:auto!important;max-height:none!important;transform:none!important;width:auto!important}
 </style></head>
 <body>
 <div class="shell">
@@ -1230,7 +1258,7 @@ const PGUIDE={
  ddmrp:['Revise cada buffer: zona <b>verde, amarilla y roja</b> en balones equivalentes.','Consulte el calendario de 12 meses con festivos y turnos.','Ajuste los factores de los buffers en <b>Supuestos del cálculo</b>.'],
  materiales:['Filtre por tipo con los botones de arriba o busque por código, descripción o proveedor.','Pulse <b>Editar</b> para cambiar precio, plazo o proveedor. Cada cambio de precio pide un motivo y queda en el historial.','Pulse <b>+ Nuevo material</b> para agregar uno; en <b>Tipos de material</b> crea o quita tipos.'],
  fichas:['Abra una referencia para ver su lista de materiales, estampado y minutos por operación.','Para crear una, pulse <b>+ Nueva referencia</b>, elija la construcción y complete los materiales: el costo se calcula mientras llena.','Guárdela <b>como borrador</b> mientras la completa y actívela cuando tenga materiales y tiempos.'],
- construcciones:['Cada construcción es una plantilla de materiales (Laminado, Thermotech…).','Pulse <b>Editar</b> para indicar qué tipos de material lleva y cuáles son obligatorios, o <b>+ Nueva construcción</b>.','Las fichas nuevas usan esa plantilla para guiar su llenado.'],
+ construcciones:['Pulse <b>+ Añadir nueva construcción</b> para crear una referencia paso a paso.','Confirme que sus materias primas ya están en el sistema, elija construcción y tamaño, y complete datos, materiales y tiempos.','Cuando todo esté completo se habilita <b>Crear nueva referencia</b>. Más abajo están las plantillas de cada construcción.'],
  escenarios:['Escriba un nombre y pulse <b>Guardar como plan nuevo</b> para conservar la programación actual.','Pulse <b>Usar en la calculadora</b> para cargar un plan.','Marque uno como <b>Predeterminado</b>: es el que todos ven al entrar.'],
  usuarios:()=>can('usuariosAprobar')?['Revise las <b>solicitudes pendientes</b>: elija el rol y pulse <b>Aprobar</b>, o escriba un motivo y pulse <b>Rechazar</b>.','Para dar acceso directo, llene <b>Crear usuario</b>.','En la tabla cambie roles, suspenda o reactive, y defina qué ven los visualizadores.']:['Para pedir acceso para otra persona, llene <b>Crear usuario</b>.','El Ingeniero de desarrollo recibe la solicitud y la aprueba o la rechaza.'],
  tiempos:['Revise la tabla: cada fila es un grupo de <b>construcción y talla</b>; abra el número de referencias para ver cuáles usan esos tiempos.','Cambie los minutos que necesite. Abajo verá <b>qué referencias cambian</b> y cuántos minutos.','Pulse <b>Guardar tiempos estándar</b>: todas las referencias del grupo, sus costos y la planta se actualizan.'],
@@ -1545,7 +1573,7 @@ document.addEventListener('click',e=>{if(e.target.id==='scrim'){closeAll();retur
  if(a==='colchon'){S.colchon=+b.dataset.v;save();buildPanel();recalc()}
  if(a==='exp'){const s=JSON.stringify(S);$('#imp').value=s;navigator.clipboard&&navigator.clipboard.writeText(s).then(()=>{b.textContent='Copiado'},()=>{})}
  if(a==='imp'){try{const s=JSON.parse($('#imp').value);if(!Array.isArray(s.t)||s.t.length!==17)throw 0;S=Object.assign(clone(DEF),s);save();buildPanel();syncBar();recalc();b.textContent='Cargado'}catch(x){b.textContent='Texto no válido'}}});
-const route=()=>{document.body.classList.remove('menu');const h=decodeURIComponent(location.hash.slice(1)).split('/');tab=TABS.some(t=>t[0]===h[0])?h[0]:'inicio';if(PF.on&&PF.me&&PF.me.role&&!pfVisible(tab))tab=pfFirst();SUB=(tab==='referencias'||tab==='fichas')&&h[1]?h[1]:'';if(tab==='fichas'&&PF.ui.edit&&PF.ui.edit.key!==SUB)PF.ui.edit=null;render();window.scrollTo(0,0)};
+const route=()=>{document.body.classList.remove('menu');const h=decodeURIComponent(location.hash.slice(1)).split('/');tab=TABS.some(t=>t[0]===h[0])?h[0]:'inicio';if(PF.on&&PF.me&&PF.me.role&&!pfVisible(tab))tab=pfFirst();SUB=(tab==='referencias'||tab==='fichas'||tab==='construcciones')&&h[1]?h[1]:'';if(tab==='fichas'&&PF.ui.edit&&PF.ui.edit.key!==SUB)PF.ui.edit=null;render();window.scrollTo(0,0)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();return}const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.dataset&&t.dataset.d&&t.tagName!=='BUTTON'){e.preventDefault();openD(t.dataset.d,!!t.closest('#dr'))}});
 window.addEventListener('hashchange',route);
 /* ========== Conexión con el maestro de datos en Excel ========== */
@@ -2033,7 +2061,7 @@ function pfScenario(){const E=PF.data.escenarios||[];return E.find(e=>e.id===PF.
 /* ---------- Plataforma: pantallas ---------- */
 const PFP=['materiales','fichas','construcciones','tiempos','escenarios','usuarios','auditoria'];
 const PFT={tiempos:'Tiempos estándar',materiales:'Materias primas',fichas:'Fichas de referencia',construcciones:'Construcciones',escenarios:'Planes de producción',usuarios:'Usuarios y accesos',auditoria:'Auditoría'};
-const PFDESC={tiempos:'Los minutos por operación de cada construcción y talla, y los tiempos comunes de la línea. Es el único lugar donde se cambian; al guardar se actualizan todas las referencias del grupo.',materiales:'Base de materias primas por tipo: códigos, unidades, precios, proveedores e historial de precios.',fichas:'Cada referencia de balón con su construcción, su lista de materiales, el estampado y los minutos por operación. El costo se calcula mientras se llena.',construcciones:'Plantillas de materiales por construcción (Laminado, Thermotech). Guían la creación de cada referencia.',escenarios:'Programaciones de referencias guardadas con nombre. La calculadora usa el plan activo.',usuarios:'Solicitudes de acceso, aprobación, roles y qué ven los visualizadores.',auditoria:'Quién cambió qué y cuándo en los datos maestros.'};
+const PFDESC={tiempos:'Los minutos por operación de cada construcción y talla, y los tiempos comunes de la línea. Es el único lugar donde se cambian; al guardar se actualizan todas las referencias del grupo.',materiales:'Base de materias primas por tipo: códigos, unidades, precios, proveedores e historial de precios.',fichas:'Cada referencia de balón con su construcción, su lista de materiales, el estampado y los minutos por operación. El costo se calcula mientras se llena.',construcciones:'Aquí se crea cada referencia nueva con el asistente paso a paso, y se mantienen las plantillas de materiales de cada construcción (Laminado, Thermotech).',escenarios:'Programaciones de referencias guardadas con nombre. La calculadora usa el plan activo.',usuarios:'Solicitudes de acceso, aprobación, roles y qué ven los visualizadores.',auditoria:'Quién cambió qué y cuándo en los datos maestros.'};
 const PFICO={tiempos:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',materiales:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/>',fichas:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',construcciones:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>',escenarios:'<path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/>',usuarios:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 6M18.5 20a5 5 0 0 0-3-4.6"/>',auditoria:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 PF.ui={tipo:'',q:'',est:'Activo',rf:{fam:'',cons:'',est:'',q:''},edit:null,au:{q:''}};
 const pfVisible=t=>{if(!PF.on)return true;const r=PF.me&&PF.me.role;if(!r)return false;if(r==='dev')return true;if(t==='auditoria')return false;
@@ -2097,7 +2125,66 @@ async function tiposSave(form){const err=form.querySelector('.pferr');try{for(co
   renderD();render();pfToast('<b>Tipos guardados</b>')}catch(e){err.textContent=e.message}}
 
 /* ---------- Construcciones ---------- */
-function vConstrucciones(){const C=PF.data.construcciones||[];return `${can('construcciones')?'<div class="pfbar"><div></div><div class="pfctl"><button class="pri" data-pfa="consnew">+ Nueva construcción</button></div></div>':''}
+/* ---------- Añadir nueva construcción: asistente para crear una referencia paso a paso ---------- */
+const WZT=['3','4','5','Micro','Sala','Banquitas'];
+function wzState(){if(!PF.ui.wz)PF.ui.wz={ok:false,cons:'',talla:'',r:{Title:'',Nombre:'',Familia:'',Estampado:''},lines:[],t:[0,0,0,0,0,0,0,0],tsrc:'',tbase:null};return PF.ui.wz}
+function wzTimes(cons,talla){const k=cons+'|'+talla,T=tstd(),G=T?T.g||{}:tProposal();
+ if(G[k])return{t:G[k].map(x=>+x||0),src:`Estándar de ${tgLab(k)}`,base:G[k].map(x=>+x||0),exists:!!T};
+ const ks=Object.keys(G).filter(x=>x.startsWith(cons+'|')).sort((a,b)=>(tRefsOf(b).length-tRefsOf(a).length));
+ if(ks.length)return{t:G[ks[0]].map(x=>+x||0),src:`Tomados de ${tgLab(ks[0])}: ${tgLab(k)} aún no tiene estándar`,base:null,exists:false};
+ return{t:[0,0,0,0,0,0,0,0],src:'Esta construcción aún no tiene tiempos: escríbalos',base:null,exists:false}}
+function wzPick(cons,talla){const W=wzState();W.cons=cons;W.talla=talla;
+ W.lines=jp(((PF.data.construcciones||[]).find(c=>c.Title===cons)||{}).Plantilla,[]).map(s=>({Material:'',Etiqueta:s.etiqueta,Cantidad:s.cant||'',Merma:0,_tipo:s.tipo,_req:!!s.req}));
+ if(talla){const x=wzTimes(cons,talla);W.t=x.t;W.tsrc=x.src;W.tbase=x.base}}
+function wzCost(W){const lns=W.lines.filter(l=>l.Material),c=pfRefCost({},lns,PF.data.materiales||[]),t=W.t.reduce((a,b)=>a+(+b||0),0),tasa=+S.tasaCot||263,cif=(+S.cif||0)/100,ce=(+S.cifEst||0)/100,est=(+W.r.Estampado||0)*(1+ce),mo=t*tasa*(1+cif);return{mp:c.mp,mo,est,dir:c.mp+mo+est,min:t}}
+function wzMissing(W){const m=[],M=Object.fromEntries((PF.data.materiales||[]).map(x=>[x.Title,x])),code=String(W.r.Title||'').trim().toUpperCase();
+ if(!W.ok)m.push('Confirmar que las materias primas ya están en el sistema');
+ if(!W.cons)m.push('Elegir el tipo de construcción');if(!W.talla)m.push('Elegir el tamaño');
+ if(!/^T\d{4,}$/.test(code))m.push('Código: una T seguida de números');else if((PF.data.referencias||[]).some(x=>x.Title===code))m.push('El código '+code+' ya existe');
+ if(!String(W.r.Nombre||'').trim())m.push('Nombre de la referencia');if(!String(W.r.Familia||'').trim())m.push('Familia');
+ if(String(W.r.Estampado).trim()===''||!(+W.r.Estampado>=0))m.push('Costo de estampado');
+ W.lines.forEach(l=>{if(l._req&&!l.Material)m.push('Materia prima: '+l.Etiqueta);if(l.Material){const x=M[l.Material];if(!(+l.Cantidad>0))m.push('Cantidad de '+l.Etiqueta);if(x&&!(+x.Precio>0))m.push('Sin precio: '+x.Title)}});
+ if(W.cons&&W.talla&&!(W.t.slice(1).reduce((a,b)=>a+(+b||0),0)>0))m.push('Tiempos de ensamble en planta');return m}
+function wzAside(){const W=wzState(),c=wzCost(W),miss=wzMissing(W);
+ return`<section class="card wzs"><h3>Costo por balón</h3><dl><div><dt>Materia prima</dt><dd>${cop(c.mp)}</dd></div><div><dt>Mano de obra + CIF (${f2(c.min)} min)</dt><dd>${cop(c.mo)}</dd></div><div><dt>Estampado con CIF</dt><dd>${cop(c.est)}</dd></div><div class="tot"><dt>Costo directo</dt><dd>${cop(c.dir)}</dd></div></dl>
+ <h4>${miss.length?`Falta completar (${miss.length})`:'Todo listo'}</h4>${miss.length?`<ul class="alist">${miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="ok">Todos los campos obligatorios están completos.</p>'}
+ <button class="pri wide" data-pfa="wzcreate"${miss.length?' disabled':''}>Crear nueva referencia</button><p class="pferr" role="alert" id="pf-referr"></p>
+ <button class="lnk" data-pfa="wzcancel">Cancelar</button></section>`}
+function wzStep(n,title,done,body,lock){return`<section class="card wzc${lock?' lock':''}" id="wz${n}"><div class="wzh"><span class="wzn${done?' ok':''}">${done?'✓':n}</span><h3>${title}</h3></div>${lock?`<p class="note">${lock}</p>`:body}</section>`}
+function vWizard(){if(!can('referencias'))return`<div class="alert">Solo el Ingeniero de desarrollo y el Ingeniero de producción crean referencias. <a href="#construcciones">Volver ›</a></div>`;
+ const W=wzState(),C=(PF.data.construcciones||[]).filter(c=>c.Activo!==false),MS=PF.data.materiales||[],fams=[...new Set((PF.data.referencias||[]).map(r=>r.Familia).filter(Boolean))].sort(),mi=wzMissing(W);
+ const d1=W.ok,d2=!!(W.cons&&W.talla),d3=d2&&!mi.some(x=>/^(Código|El código|Nombre|Familia|Costo de estampado)/.test(x)),d4=d2&&!mi.some(x=>/^(Materia prima|Cantidad de|Sin precio)/.test(x)),d5=d2&&!mi.some(x=>/^Tiempos/.test(x));
+ const s1=`<div class="wzv"><p><b>Antes de empezar:</b> asegúrese de que todas las materias primas que requiere esta nueva referencia (cueros, preforma, backing, pegantes…) ya estén creadas en el sistema y tengan precio. Si falta alguna, agréguela primero en <a href="#materiales">Materias primas</a>.</p>
+ <label class="chk"><input type="checkbox" data-wz="ok"${W.ok?' checked':''}> Confirmo que las materias primas ya están en el sistema</label></div>`;
+ const s2=`<div class="wzopts" role="radiogroup" aria-label="Tipo de construcción">${C.map(c=>`<button type="button" role="radio" aria-checked="${W.cons===c.Title}" class="wzo${W.cons===c.Title?' on':''}" data-pfa="wzcons" data-v="${esc(c.Title)}"><b>${esc(c.Title)}</b><span>${esc(c.Descripcion||'')}</span></button>`).join('')}</div>
+ <label class="wzt">Tamaño (talla)<select data-wz="talla"><option value="">Elija el tamaño</option>${WZT.map(t=>`<option value="${t}"${W.talla===t?' selected':''}>${/^\d/.test(t)?'Talla '+t:t}</option>`).join('')}</select></label>`;
+ const s3=`<div class="g4"><label>Código T<input data-wz="r.Title" value="${esc(W.r.Title)}" placeholder="T7xxxxx" spellcheck="false" autocomplete="off"></label><label>Nombre<input data-wz="r.Nombre" value="${esc(W.r.Nombre)}" placeholder="FUTBOL 5 ..."></label>
+ <label>Familia<input data-wz="r.Familia" list="wz-fam" value="${esc(W.r.Familia)}" placeholder="Fútbol campo"><datalist id="wz-fam">${fams.map(f=>`<option value="${esc(f)}">`).join('')}</datalist></label><label>Costo de estampado (COP por balón)<input data-wz="r.Estampado" type="number" min="0" step="1" value="${esc(W.r.Estampado)}" placeholder="0"></label></div>`;
+ const s4=`<p class="note">Una línea por cada material de la construcción ${esc(W.cons)}. Elija la materia prima de la lista; la cantidad viene sugerida por la plantilla.</p><table class="pft wzl"><thead><tr><th>Material</th><th>Materia prima</th><th class="n">Cantidad</th><th class="n">Merma %</th><th class="n">Costo</th></tr></thead><tbody>${W.lines.map((l,i)=>{const L=MS.filter(m=>m.Tipo===l._tipo&&m.Estado!=='Inactivo'),m=MS.find(x=>x.Title===l.Material),u=(PF.data.tipos||[]).find(t=>t.Title===l._tipo);
+  return`<tr><td><b>${esc(l.Etiqueta)}</b><br><span class="note">${esc(tipoN(l._tipo))} · ${l._req?'obligatoria':'opcional'}</span></td><td><select data-wzl="${i}|Material" aria-label="Materia prima para ${esc(l.Etiqueta)}"><option value="">${l._req?'Elija la materia prima':'No aplica'}</option>${L.map(x=>`<option value="${esc(x.Title)}"${x.Title===l.Material?' selected':''}>${esc(x.Title)} · ${esc(x.Descripcion||'')} · ${cop(+x.Precio||0)}/${esc(x.Unidad||'')}</option>`).join('')}</select>${L.length?'':`<p class="note sm">No hay materias primas de tipo ${esc(tipoN(l._tipo))}. <a href="#materiales">Agregue una ›</a></p>`}</td>
+  <td class="n"><input data-wzl="${i}|Cantidad" type="number" min="0" step="any" value="${esc(l.Cantidad)}" aria-label="Cantidad"> <span class="note">${esc((u||{}).Unidad||'')}</span></td><td class="n"><input data-wzl="${i}|Merma" type="number" min="0" step="any" value="${esc(l.Merma)}" aria-label="Merma"></td><td class="n" id="wzc-${i}">${m?cop((+l.Cantidad||0)*(1+(+l.Merma||0)/100)*(+m.Precio||0)):'—'}</td></tr>`}).join('')}</tbody></table>`;
+ const te=can('tiempos')||!tstd(),dif=W.tbase&&W.t.some((x,i)=>Math.abs((+x||0)-(+W.tbase[i]||0))>1e-9),nGr=W.cons&&W.talla?tRefsOf(W.cons+'|'+W.talla).length:0;
+ const s5=`<p class="note">${esc(W.tsrc)}. ${te?'Puede ajustarlos.':'Solo el Ingeniero de desarrollo cambia los tiempos estándar.'}</p><div class="g4">${TCOT.map((n,i)=>`<label${TLINE.includes(i)?'':' class="inf"'}>${n}<input data-wz="t.${i}" type="number" min="0" step="0.01" value="${+W.t[i]||0}"${te?'':' disabled'}></label>`).join('')}</div>
+ ${dif&&tstd()?`<div class="alert">Cambió los tiempos estándar de ${esc(tgLab(W.cons+'|'+W.talla))}. Al crear la referencia se actualiza el estándar del grupo${nGr?` y sus ${nGr} referencia${nGr===1?'':'s'}`:''}.</div>`:''}${!W.tbase&&tstd()&&W.talla?`<div class="alert">${can('tiempos')?`Al crear la referencia se crea el estándar de ${esc(tgLab(W.cons+'|'+W.talla))} con estos tiempos.`:`${esc(tgLab(W.cons+'|'+W.talla))} no tiene tiempos estándar: la referencia quedará en borrador hasta que el Ingeniero de desarrollo los defina.`}</div>`:''}`;
+ return`<div class="phd"><span class="kick"><a href="#construcciones">Construcciones</a></span><h1>Añadir nueva construcción</h1><p>Cree una referencia de balón paso a paso: verifique las materias primas, elija la construcción y el tamaño, complete sus datos, materiales y tiempos. El botón <b>Crear nueva referencia</b> se habilita cuando todo está completo.</p></div><div class="wz"><div class="wzm">${wzStep(1,'Verificación',d1,s1)}${wzStep(2,'Construcción y tamaño',d2,s2,d1?'':'Confirme primero el paso 1.')}${wzStep(3,'Datos de la referencia',d3,s3,d2?'':'Elija la construcción y el tamaño.')}${wzStep(4,'Materias primas',d4,s4,d2?'':'Elija la construcción y el tamaño.')}${wzStep(5,'Tiempos por operación (min por balón)',d5,s5,d2?'':'Elija la construcción y el tamaño.')}</div><aside class="wza" id="wz-aside">${wzAside()}</aside></div>`}
+function wzDone(W){const mi=wzMissing(W),d2=!!(W.cons&&W.talla);return[W.ok,d2,d2&&!mi.some(x=>/^(Código|El código|Nombre|Familia|Costo de estampado)/.test(x)),d2&&!mi.some(x=>/^(Materia prima|Cantidad de|Sin precio)/.test(x)),d2&&!mi.some(x=>/^Tiempos/.test(x))]}
+function wzRefresh(full){if(full){render();return}const a=document.getElementById('wz-aside');if(a)a.innerHTML=wzAside();wzDone(wzState()).forEach((d,i)=>{const n=document.querySelector('#wz'+(i+1)+' .wzn');if(n){n.classList.toggle('ok',!!d);n.textContent=d?'✓':String(i+1)}});const W=wzState(),MS=PF.data.materiales||[];
+ W.lines.forEach((l,i)=>{const e=document.getElementById('wzc-'+i),m=MS.find(x=>x.Title===l.Material);if(e)e.textContent=m?cop((+l.Cantidad||0)*(1+(+l.Merma||0)/100)*(+m.Precio||0)):'—'})}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset)return;const W=PF.ui&&PF.ui.wz;if(!W)return;
+ if(el.dataset.wz){const k=el.dataset.wz;if(k==='ok'){W.ok=el.checked;wzRefresh(true);return}if(k==='talla'){wzPick(W.cons,el.value);wzRefresh(true);return}
+  if(k.startsWith('r.')){W.r[k.slice(2)]=el.value;wzRefresh();return}if(k.startsWith('t.')){W.t[+k.slice(2)]=el.value;wzRefresh();return}}
+ if(el.dataset.wzl){const[i,f]=el.dataset.wzl.split('|');W.lines[+i][f]=el.value;wzRefresh(f==='Material'?false:false)}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!(PF.ui&&PF.ui.wz))return;if(el.dataset.wz==='talla'||el.dataset.wz==='ok')return;if(el.dataset.wz&&el.dataset.wz.startsWith('t.'))wzRefresh(true)});
+async function wzCreate(){const W=wzState(),err=document.getElementById('pf-referr');if(wzMissing(W).length)return;err.textContent='Creando…';
+ const k=W.cons+'|'+W.talla,T=tstd(),tt=W.t.map(x=>Math.max(0,+x||0));
+ try{if(T&&can('tiempos')){const g=Object.assign({},T.g||{}),had=!!g[k];if(!g[k]||g[k].some((x,i)=>Math.abs((+x||0)-tt[i])>1e-9)){g[k]=tt;await cfgSet('tiempos',{g,at:nowISO(),by:PF.me.name});await pfAudit(had?'Editar':'Crear','Tiempos estándar',tgLab(k),'Desde Añadir nueva construcción')}}
+  const code=String(W.r.Title).trim().toUpperCase(),r={Title:code,Nombre:String(W.r.Nombre).trim(),Familia:String(W.r.Familia).trim(),Construccion:W.cons,Talla:W.talla,Estado:'Borrador',Estampado:+W.r.Estampado||0,Notas:''};
+  const lines=W.lines.filter(l=>l.Material).map(l=>({Material:l.Material,Etiqueta:l.Etiqueta,Cantidad:+l.Cantidad||0,Merma:+l.Merma||0}));
+  PF.ui.edit={key:'nueva',orig:null,id:null,r,lines,t:tt};const st=refAlerts(Object.assign({},r,{Tiempos:JSON.stringify(tstd()?(refTimes(r)||[]):tt)}),lines).length?'Borrador':'Activa';
+  await refSave(st);if(!PF.ui.edit)PF.ui.wz=null}catch(e){err.textContent='No se pudo crear: '+e.message}}
+
+function vConstrucciones(){if(SUB==='nueva')return vWizard();const C=PF.data.construcciones||[];return `<section class="card wzcta"><div><h3>Crear una referencia nueva</h3><p class="note">Paso a paso: verificación de materias primas, construcción y tamaño, datos, materiales y tiempos.</p></div>${can('referencias')?'<a class="btn pri" href="#construcciones/nueva" data-pfa="wznew">+ Añadir nueva construcción</a>':'<button class="pri" disabled title="Solo los ingenieros crean referencias">+ Añadir nueva construcción</button>'}</section>
+ <div class="pfbar"><div><h2 class="wzsub">Plantillas de construcción</h2></div><div class="pfctl">${can('construcciones')?'<button data-pfa="consnew">+ Nueva plantilla</button>':''}</div></div>
  <div class="pfcards">${C.map(c=>{const tp=jp(c.Plantilla,[]),n=(PF.data.referencias||[]).filter(r=>r.Construccion===c.Title).length,calc=['Laminado','Thermotech'].includes(c.Title);return `<section class="card"><div class="th"><h3>${esc(c.Title)} ${c.Activo===false?pfBadge('Inactiva','x'):''}</h3>${can('construcciones')?`<button class="lnk" data-pfa="cons" data-id="${c.id}">Editar</button>`:''}</div><p class="note">${esc(c.Descripcion||'')}</p>
  <table><thead><tr><th>Material</th><th>Tipo</th><th class="n">Cantidad sugerida</th><th>Obligatorio</th></tr></thead><tbody>${tp.map(s=>`<tr><td>${esc(s.etiqueta)}</td><td>${esc(tipoN(s.tipo))}</td><td class="n">${s.cant?String(s.cant).replace('.',','):'—'}</td><td>${s.req?'Sí':'No'}</td></tr>`).join('')}</tbody></table>
  <p class="note">${n} referencia${n===1?'':'s'}.${calc?'':' <b>Esta construcción aún no tiene ruta de operaciones en la calculadora:</b> sus referencias se guardan, pero no entran al balanceo hasta que Desarrollo la modele.'}</p></section>`}).join('')}</div>`}
@@ -2121,7 +2208,7 @@ function vFichas(){if(SUB)return vFicha(SUB);const R0=PF.data.referencias||[],LN
  const sel=(k,arr,lab)=>`<select data-pfu="rf.${k}" aria-label="${lab}"><option value="">${lab}: todas</option>${arr.map(x=>`<option${u[k]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
  const n=e=>R0.filter(r=>r.Estado===e).length;
  return `<div class="pfbar"><div class="chips"><span class="pfb g">${n('Activa')} activas</span><span class="pfb a">${n('Borrador')} en borrador</span><span class="pfb x">${n('Inactiva')} inactivas</span></div>
- <div class="pfctl"><label class="srch"><span class="sr">Buscar</span><input id="pf-rq" data-pfu="rf.q" type="search" placeholder="Buscar código o nombre" value="${esc(u.q)}"></label>${sel('fam',fams,'Familia')}${sel('cons',cons,'Construcción')}${sel('est',['Activa','Borrador','Inactiva'],'Estado')}<button data-pfa="export">Exportar a Excel</button>${can('referencias')?'<a class="btn pri" href="#fichas/nueva">+ Nueva referencia</a>':''}</div></div>
+ <div class="pfctl"><label class="srch"><span class="sr">Buscar</span><input id="pf-rq" data-pfu="rf.q" type="search" placeholder="Buscar código o nombre" value="${esc(u.q)}"></label>${sel('fam',fams,'Familia')}${sel('cons',cons,'Construcción')}${sel('est',['Activa','Borrador','Inactiva'],'Estado')}<button data-pfa="export">Exportar a Excel</button>${can('referencias')?'<a class="btn pri" href="#construcciones/nueva">+ Nueva referencia</a>':''}</div></div>
  <div class="scroll"><table class="pft"><thead><tr><th>Código</th><th>Nombre</th><th>Familia</th><th>Construcción</th><th>Estado</th><th class="n">Materia prima</th><th class="n">Min. en planta</th><th class="n">Costo directo*</th><th>Alertas</th></tr></thead><tbody>
  ${L.map(r=>{const lns=LN[r.Title]||[],c=refRowCost(r,lns),al=refAlerts(r,lns);return `<tr><td><a href="#fichas/${encodeURIComponent(r.Title)}"><b>${esc(r.Title)}</b></a></td><td>${esc(r.Nombre||'')}</td><td>${esc(r.Familia||'—')}</td><td>${esc(r.Construccion||'—')}</td><td>${pfBadge(r.Estado,estC[r.Estado])}</td><td class="n">${cop(c.mp)}</td><td class="n">${f2(c.min)}</td><td class="n">${c.min>0?cop(c.dir):'—'}</td><td class="sm">${al.length?`<span class="warn">${esc(al[0])}${al.length>1?' (+'+(al.length-1)+')':''}</span>`:'<span class="ok">Completa</span>'}</td></tr>`}).join('')||'<tr><td colspan="9" class="note">No hay referencias con estos filtros.</td></tr>'}
  </tbody></table></div><p class="note">* Costo directo con la tasa del cotizador (${cop(+S.tasaCot||263)}/min, CIF ${f0(+S.cif)}%) más estampado con CIF ${f0(+S.cifEst)}%, igual que el Excel. El costo con el balanceo real está en Referencias de la calculadora. Solo las referencias activas entran a la calculadora.</p>`}
@@ -2241,7 +2328,7 @@ function homeHTML(){if(!PF.me||!PF.me.role)return'';const r=PF.me.role,U=PF.data
  const T=[];if(can('usuariosAprobar')&&pend)T.push(['usuarios','#usuarios','Aprobar solicitudes de acceso',pend+(pend>1?' personas esperan respuesta':' persona espera respuesta'),1]);
  if(can('referencias')&&bor)T.push(['fichas','#fichas','Terminar referencias en borrador',bor+(bor>1?' referencias sin activar':' referencia sin activar'),1]);
  if(can('materiales'))T.push(['materiales','#materiales','Actualizar precios de materia prima',M.length+' materiales'+(sinp?', '+sinp+' sin precio':''),sinp?1:0]);
- if(can('referencias'))T.push(['fichas','#fichas/nueva','Crear una referencia de balón','Construcción, materiales y tiempos; el costo se calcula al llenar']);
+ if(can('referencias'))T.push(['construcciones','#construcciones/nueva','Crear una referencia de balón','Construcción, materiales y tiempos; el costo se calcula al llenar']);
  if(can('escenarios'))T.push(['escenarios','#escenarios','Armar el plan de producción','Qué referencias y cuántos balones al mes']);
  T.push(['costos','#costos','Ver el costo por balón','Mano de obra, materia prima y estampado']);
  T.push(['layout','#layout','Programar referencias y generar el layout','Cuántos balones al mes y cómo queda la planta']);
@@ -2414,6 +2501,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-pfa]
  case 'treset':PF.ui.tdr=null;render();break;
  case 'tadd':{const c=($('#t-cons')||{}).value,t=String(($('#t-talla')||{}).value||'').trim();if(!c||!t){pfToast('<b>Falta la talla</b><span>Escriba la talla del grupo nuevo.</span>');break}const k=c+'|'+t,D=tDraft();if(D.g[k]){pfToast('<b>Ese grupo ya existe</b><span>'+esc(tgLab(k))+'</span>');break}D.g[k]=[0,0,0,0,0,0,0,0];render();break}
  case 'tdel':{const D=tDraft();delete D.g[b.dataset.tk];render();break}
+ case 'wznew':PF.ui.wz=null;break;
+ case 'wzcons':{const W=wzState();wzPick(b.dataset.v,W.talla);render();break}
+ case 'wzcreate':await wzCreate();break;
+ case 'wzcancel':PF.ui.wz=null;location.hash='construcciones';break;
  case 'refdup':{const D=PF.ui.edit;PF.ui.dup={r:clone(D.r),lines:clone(D.lines),t:D.t.slice()};PF.ui.edit=null;location.hash='fichas/nueva';break}
  case 'refdel':{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar: eliminar la referencia y sus materiales';break}const D=PF.ui.edit;for(const l of(PF.data.lineas||[]).filter(l=>l.Title===D.orig))await pfDel('lineas',l.id);await pfDel('referencias',D.id);PF.ui.edit=null;location.hash='fichas';pfApply();break}
  case 'scnew':{const n=$('#pf-scn').value.trim();if(!n){$('#pf-scn').focus();break}const it=await pfSave('escenarios',{Title:n,Mezcla:JSON.stringify(S.mix||{}),Notas:'',Predeterminado:false});planActiveSave(it.id);progDraftClear();render();xlStatus();pfToast('<b>Plan guardado</b><span>'+esc(n)+'</span>');break}
